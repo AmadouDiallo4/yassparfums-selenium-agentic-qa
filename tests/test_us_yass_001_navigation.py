@@ -24,10 +24,11 @@ def test_TC_YASS_001_home_loads_with_title(driver):
     
     target_hrf = category_link.get_attribute("href")
     initial_url = driver.current_url
-    WebDriverWait(driver, EXPLICIT_WAIT).until(EC.element_to_be_clickable((category_link))).click()
+    page.wait_link_clickable(category_link)
+    category_link.click()
     
-    WebDriverWait(driver, EXPLICIT_WAIT).until(lambda d: d.current_url != initial_url)
-    body = WebDriverWait(driver, EXPLICIT_WAIT).until(EC.presence_of_element_located((By.TAG_NAME, "body")))
+    page.wait.until(lambda d: d.current_url != initial_url)
+    body = page.wait.until(lambda d: d.find_element(*page.BODY))
     
     assert driver.current_url.startswith("https://yassparfums.com")
     if target_hrf:
