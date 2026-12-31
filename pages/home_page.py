@@ -93,7 +93,13 @@ class HomePage:
 
     def get_visible_catalog_items(self):
         """Retourne des éléments de listing visibles hors composants volatiles."""
-        self.wait.until(EC.presence_of_element_located(self.MAIN))
+        def _catalog_context_ready(d):
+            has_main = bool(d.find_elements(*self.MAIN))
+            has_primary = bool(d.find_elements(*self.CATALOG_ITEMS))
+            has_fallback = bool(d.find_elements(*self.CATALOG_FALLBACK_ITEMS))
+            return has_main or has_primary or has_fallback
+
+        self.wait.until(_catalog_context_ready)
 
         # 1) Sélecteur principal
         primary = self.driver.find_elements(*self.CATALOG_ITEMS)
